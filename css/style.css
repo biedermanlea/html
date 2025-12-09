@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  border-radius: 15pt;
+}
+
+header {
+  box-sizing: border-box;
+  padding: 0px 30px;
+}
+
+
+
+h1 {
+  font-size: 30pt;
+}
+
+h2 {
+  font-size: 16pt;
+  color: rgb(34, 65, 243);
+}
+
+h3 {
+  font-size: 20pt;
+}
+
+h4 {
+  font-size: 14pt;
+}
+
+body {
+  background-image: url("../Images/Hintergrundbild.jpg"); 
+  background-size: cover;
+  color: white;
+  font-size: 12pt;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1; /* <-- sorgt dafür, dass der Footer nach unten gedrückt wird */
+  padding: 20px;
+}
+
+a {
+  text-decoration: none;
+  color: rgb(104, 83, 179);
+}
+
+.active {
+  color: #f2f2f2;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #5311bd;
+}
+
+.box,
+.menu {
+  background-color: rgba(255, 255, 255, 0.5);
+  color: #020202;
+  margin: 5px;
+}
+
+.menu {
+  width: 14%;
+  font-size: 14pt;
+  max-height: fit-content;
+}
+
+.box {
+  width: 86%;
+  font-size: 12pt;
+  padding: 15px;
+}
+
+.box-container {
+min-height: 75vh;
+  display: flex;
+}
+
+.tabelle {
+  width: 100%;
+  background-color: #a2c2cf;
+  border: 1px solid;
+  border-collapse: collapse;
+  border-radius: 0pt;
+}
+
+tr,
+td {
+  border-radius: 0pt;
+  border: solid;
+}
+
+.tabelle tr:first-child,
+.tabelle td:first-child {
+  font-weight: bold;
+}
+
+.tabelle td:nth-child(2) {
+  text-align: center;
+}
+
+.character-container {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 30px;
+  width: 100%;
+}
+
+.media-container {
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 40px;
+  color: #adabab;
+}
+
+.video-container {
+  width: 280px;
+}
+
+.character-img {
+  width: 200px;
+}
+
+.footer-container {
+  bottom: 0px;
+  text-align: center;
+  display: block;
+  background-color: #096e6e;
+  color: #050404;
+  text-align: center;
+  width: 100%;
+  padding: 10px;
+}
+
+#results {
+  position: absolute;
+  top: 160px; /* Abstand von oben – kannst du anpassen */
+  left: 47%;
+  transform: translateX(-50%);
+  width: 60%; /* oder 80%, wie du möchtest */
+  max-height: 300px;
+  overflow-y: auto;
+
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  border-radius: 10px;
+  color: black;
+  z-index: 999; /* über allem */
+  border: 1px solid #ccc;
+}
+
+
+
+.box-container {
+  position: relative;
+}
+
+#results {
+  display: none;
+}

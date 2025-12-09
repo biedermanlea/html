@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name=" author" content="Céline Mäder, Lea Biedermann, Sandra Kümin" />
+    <meta name="description" content="Webauftritt" />
+    <meta
+      name="Keywords"
+      content="ARIS Projekt"
+    />
+    <meta name="date" content="20.10.2026" />
+    <link rel="icon" type="image/x-icon" href="Images/Icon2.png" />
+
+    <!-- Kommentar: Verwendeter Browser: Microsoft Edge, Verwendeter Editor: Visual Studio Code
+ Quellen Tags: W3School, WINF Unterrichtsfolien, ChatGPT  -->
+    <link rel="stylesheet" href="./css/style.css" type="text/css" />
+    <title>Book Finder</title>
+  </head>
+
+  <body>
+  <header>
+  <h1>Finde dein Buch</h1>
+  </header>
+
+
+    <main>
+      <div class="box-container">
+        <nav class="menu">
+          <ul>
+            <li><a class="active" href="./index.html">Übersicht</a></li>
+            <li><a href="html/Bewertung.html"> Bewertungen schreiben </a></li>
+            <li><a href="html/Buchempfehlung.html"> Buchempfehlung </a></li>
+            <li><a href="html/Ueberuns.html"> Über uns </a></li>
+          </ul>
+        </nav>
+
+        <div class="box">
+          <h1>Buchsuche</h1>
+
+<input
+  type="text"
+  id="searchInput"
+  placeholder="Nach Titel, Autor oder Genre suchen..."
+  style="width: 80%; padding: 8px; margin-bottom: 15px;"
+/>
+
+<div id="results"></div>
+<div id="results" class="results-box">
+  <button id="closeResults">✖</button>
+  <div id="resultsContent"></div>
+</div>
+     
+
+
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <p>ARIS Projekt</p>
+        <p>Architektur von Informationssystemen</p>
+        <p>Schildkröte</p>
+
+     <script>
+// CSV laden und als Array speichern
+let books = [];
+
+// CSV laden
+fetch("Data/books.csv")
+  .then(response => response.text())
+  .then(data => {
+    books = parseCSV(data);
+  });
+
+// CSV Parser (sehr simpel, reicht für normale CSVs)
+function parseCSV(csv) {
+  const rows = csv.split("\n").map(row => row.split(","));
+  const header = rows.shift();
+
+  return rows.map(row => {
+    const obj = {};
+    header.forEach((h, i) => obj[h.trim()] = row[i]?.trim());
+    return obj;
+  });
+}
+
+// Suche ausführen
+document.getElementById("searchInput").addEventListener("keyup", function() {
+  const query = this.value.toLowerCase();
+  const results = books.filter(book =>
+    Object.values(book)
+      .some(value => value && value.toLowerCase().includes(query))
+  );
+
+  displayResults(results);
+});
+
+// Ergebnisse anzeigen
+function displayResults(results) {
+  const container = document.getElementById("results");
+  container.style.display = "block"; // Ergebnisse sichtbar machen
+  container.innerHTML = "";
+  
+  if (results.length === 0) {
+    container.innerHTML = "<p>Keine Treffer.</p>";
+    return;
+  }
+
+  results.forEach(book => {
+    const div = document.createElement("div");
+    div.style.border = "1px solid #ccc";
+    div.style.padding = "10px";
+    div.style.margin = "10px 0";
+
+    div.innerHTML = `
+      <strong>${book.title}</strong><br>
+      Autor: ${book.authors}<br>
+      Genre: ${book.categories}<br>
+      Beschreibung: ${book.description}
+    `;
+
+    container.appendChild(div);
+  });
+}
+   // X-Button schliesst Resultate
+document.getElementById("closeResults").addEventListener("click", function () {
+  document.getElementById("results").style.display = "none";
+});
+</script>
+      
+          </a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

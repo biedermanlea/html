@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name=" author" content="Céline Mäder, Lea Biedermann, Sandra Kümin" />
+    <meta name="description" content="Webauftritt" />
+    <meta
+      name="Keywords"
+      content="ARIS Projekt"
+    />
+    <meta name="date" content="20.10.2026" />
+    <link rel="icon" type="image/x-icon" href="../Images/Icon2.png" />
+
+    <!-- Kommentar: Verwendeter Browser: Microsoft Edge, Verwendeter Editor: Visual Studio Code
+ Quellen Tags: W3School, WINF Unterrichtsfolien, ChatGPT  -->
+    <link rel="stylesheet" href="../css/style.css" type="text/css" />
+    <title>Book Finder</title>
+  </head>
+
+  <body>
+    <header>
+  <h1>Buchempfehlung</h1>
+    </header>
+
+    <main>
+      <div class="box-container">
+        <nav class="menu">
+          <ul>
+            <li><a href="../index.html">Übersicht</a></li>
+            <li><a  href="Bewertung.html"> Bewertung</a></li>
+            <li><a class="active" href="Buchempfehlung.html"> Buchempfehlung </a></li>
+            <li><a href="Ueberuns.html"> Über uns </a></li>
+          </ul>
+        </nav>
+
+
+        <div class="box">
+          <h1>Buchempfehlung</h1>
+
+          <div class="character-container">
+            <div class="character-profil">
+              <h3>Stöberkiste</h3>
+              <p>
+               Hier vlt so wie beim tiere melden, dass man angeben eine eigene bewertung schreibn kann zu einem buch. im sinne von: <br>
+               title <br />
+               Bewertung (1-10) <br>
+               Schriftliche Bewertung
+              </p>
+
+                         <section id="search">
+        <h2>Suche nach vermissten Tieren</h2>
+        <!-- Hier könnten Suchformulare oder Filtermöglichkeiten eingefügt werden -->
+    </section>
+
+    <section id="results">
+        <p><a href="cgi-bin/anzeigen.sh">Vermisste Tiere anzeigen.</a></p>
+    </section>
+
+    <section id="report">
+        <h2>Tier melden</h2>
+        <!-- Hier kann ein Formular zum Melden eines vermissten Tieres eingefügt werden -->
+	<form action="cgi-bin/melden.sh" method="get">
+  	   <label for="name">Tiername:</label><br>
+           <input type="text" id="name" name="name"><br>
+	   <br>
+           <label for="rasse">Rasse:</label><br>
+           <input type="text" id="rasse" name="rasse">
+
+	   <br>
+	   <br>
+           <label for="date">Vermisst seit:</label><br>
+           <input type="date" name="seit" value="date">
+	   <br>
+	   <br>
+           <input type="reset" value="Reset">
+           <input type="submit" value="Absenden">
+
+        </form>
+    </section>
+              <a href="../cgi-bin/anzeigen.sh">Bewertung</a>
+              <p></p>
+              <a href="../cgi-bin/melden.sh">Bewertung schreiben</a>
+              <p>X</p>
+              <ul>
+                <li>Cx/li>
+                <li>X</li>
+                <li>X</li>
+              </ul>
+            </div>
+
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <p>ARIS Projekt</p>
+        <p>Architektur von Informationssystemen</p>
+        <p>Schildkröte</p>
+
+           
+          </a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
